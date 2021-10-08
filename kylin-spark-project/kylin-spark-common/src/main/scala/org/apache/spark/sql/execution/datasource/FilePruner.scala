@@ -456,27 +456,29 @@ class FilePruner(cubeInstance: CubeInstance,
   }
 
   //  translate for filter type match
+  val ansiEnabled =  false
+
   private def convertCastFilter(filter: Expression): Expression = {
     filter match {
-      case expressions.EqualTo(expressions.Cast(a: Attribute, _, _), Literal(v, t)) =>
+      case expressions.EqualTo(expressions.Cast(a: Attribute, _, _, ansiEnabled), Literal(v, t)) =>
         expressions.EqualTo(a, Literal(v, t))
-      case expressions.EqualTo(Literal(v, t), expressions.Cast(a: Attribute, _, _)) =>
+      case expressions.EqualTo(Literal(v, t), expressions.Cast(a: Attribute, _, _, ansiEnabled)) =>
         expressions.EqualTo(Literal(v, t), a)
-      case expressions.GreaterThan(expressions.Cast(a: Attribute, _, _), Literal(v, t)) =>
+      case expressions.GreaterThan(expressions.Cast(a: Attribute, _, _, ansiEnabled), Literal(v, t)) =>
         expressions.GreaterThan(a, Literal(v, t))
-      case expressions.GreaterThan(Literal(v, t), expressions.Cast(a: Attribute, _, _)) =>
+      case expressions.GreaterThan(Literal(v, t), expressions.Cast(a: Attribute, _, _, ansiEnabled)) =>
         expressions.GreaterThan(Literal(v, t), a)
-      case expressions.LessThan(expressions.Cast(a: Attribute, _, _), Literal(v, t)) =>
+      case expressions.LessThan(expressions.Cast(a: Attribute, _, _, ansiEnabled), Literal(v, t)) =>
         expressions.LessThan(a, Literal(v, t))
-      case expressions.LessThan(Literal(v, t), expressions.Cast(a: Attribute, _, _)) =>
+      case expressions.LessThan(Literal(v, t), expressions.Cast(a: Attribute, _, _, ansiEnabled)) =>
         expressions.LessThan(Literal(v, t), a)
-      case expressions.GreaterThanOrEqual(expressions.Cast(a: Attribute, _, _), Literal(v, t)) =>
+      case expressions.GreaterThanOrEqual(expressions.Cast(a: Attribute, _, _, ansiEnabled), Literal(v, t)) =>
         expressions.GreaterThanOrEqual(a, Literal(v, t))
-      case expressions.GreaterThanOrEqual(Literal(v, t), expressions.Cast(a: Attribute, _, _)) =>
+      case expressions.GreaterThanOrEqual(Literal(v, t), expressions.Cast(a: Attribute, _, _, ansiEnabled)) =>
         expressions.GreaterThanOrEqual(Literal(v, t), a)
-      case expressions.LessThanOrEqual(expressions.Cast(a: Attribute, _, _), Literal(v, t)) =>
+      case expressions.LessThanOrEqual(expressions.Cast(a: Attribute, _, _, ansiEnabled), Literal(v, t)) =>
         expressions.LessThanOrEqual(a, Literal(v, t))
-      case expressions.LessThanOrEqual(Literal(v, t), expressions.Cast(a: Attribute, _, _)) =>
+      case expressions.LessThanOrEqual(Literal(v, t), expressions.Cast(a: Attribute, _, _, ansiEnabled)) =>
         expressions.LessThanOrEqual(Literal(v, t), a)
       case expressions.Or(left, right) =>
         expressions.Or(convertCastFilter(left), convertCastFilter(right))

@@ -104,7 +104,7 @@ class TestCreateFlatTable extends SparderBaseFunSuite with SharedSparkSession wi
       } else {
         Assert.assertEquals(jobs.length, 15)
       }  
-    } else if (SPARK_VERSION.startsWith("3.1")) {
+    } else if (SPARK_VERSION.startsWith("3")) {
       // in Spark 3.x, BroadcastExchangeExec overwrites job group ID
       val jobs = helper.getJobsByGroupId(null)
       Assert.assertEquals(6, jobs.count(_.jobGroup.exists(_.endsWith(groupId))))

@@ -86,6 +86,8 @@ public class HadoopFileStorageQuery extends GTCubeStorageQueryBase {
         Cuboid cuboid = findCuboid(cubeInstance, dimensionsD, metrics);
         log.info("For OLAPContext {}, need cuboid {}, hit cuboid {}, level diff is {}.", olapContext.id, cuboid.getInputID() , cuboid.getId(), Long.bitCount(cuboid.getInputID() ^ cuboid.getId()));
         context.setCuboid(cuboid);
+        // add logger to show which cuboid is hit, and which cuboid is needed
+        log.info("For OLAPContext {}, need cuboid {}, hit cuboid {}, level diff is {}.", olapContext.id, cuboid.getInputID() , cuboid.getId(), Long.bitCount(cuboid.getInputID() ^ cuboid.getId()));
         return new GTCubeStorageQueryRequest(cuboid, dimensionsD, groupsD, null, null, null,
                 metrics, null, null, null, context);
     }

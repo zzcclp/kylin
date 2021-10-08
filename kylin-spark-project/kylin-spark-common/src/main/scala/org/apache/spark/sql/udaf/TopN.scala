@@ -174,6 +174,8 @@ case class ReuseTopN(
     copy(inputAggBufferOffset = newInputAggBufferOffset)
 
   override def children: Seq[Expression] = child :: Nil
+
+  override protected def withNewChildrenInternal(newChildren: IndexedSeq[Expression]): Expression = copy(child = newChildren.head)
 }
 
 case class EncodeTopN(
@@ -212,4 +214,9 @@ case class EncodeTopN(
     copy(inputAggBufferOffset = newInputAggBufferOffset)
 
   override def children: Seq[Expression] = Seq(measure) ++ dimensions
+  // TODO Not right
+  override protected def withNewChildrenInternal(newChildren: IndexedSeq[Expression]): Expression = {
+    newChildren.foreach( exp => println("Lacus Debug : " + exp + ", " + exp.sql))
+    copy(dimensions = newChildren)
+  }
 }

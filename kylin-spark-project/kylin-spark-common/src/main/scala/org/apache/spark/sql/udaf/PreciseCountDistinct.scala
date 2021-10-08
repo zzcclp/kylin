@@ -114,6 +114,8 @@ case class EncodePreciseCountDistinct(
 
   override def withNewInputAggBufferOffset(newInputAggBufferOffset: Int): ImperativeAggregate =
     copy(inputAggBufferOffset = newInputAggBufferOffset)
+
+  override protected def withNewChildrenInternal(newChildren: IndexedSeq[Expression]): Expression = copy(child=newChildren.head)
 }
 
 @SerialVersionUID(1)
@@ -142,6 +144,8 @@ case class ReusePreciseCountDistinct(
 
   override def withNewInputAggBufferOffset(newInputAggBufferOffset: Int): ImperativeAggregate =
     copy(inputAggBufferOffset = newInputAggBufferOffset)
+
+  override protected def withNewChildrenInternal(newChildren: IndexedSeq[Expression]): Expression = copy(child= newChildren.head)
 }
 
 @SerialVersionUID(1)
@@ -170,5 +174,7 @@ case class PreciseCountDistinct(
 
   override def withNewInputAggBufferOffset(newInputAggBufferOffset: Int): ImperativeAggregate =
     copy(inputAggBufferOffset = newInputAggBufferOffset)
+
+  override protected def withNewChildrenInternal(newChildren: IndexedSeq[Expression]): Expression = copy(child= newChildren.head)
 }
 

@@ -121,6 +121,8 @@ case class TRUNCATE(child: Expression, scale: Expression)
   extends RoundBase(child, scale, BigDecimal.RoundingMode.DOWN, "DOWN")
     with Serializable with ImplicitCastInputTypes {
   def this(child: Expression) = this(child, Literal(0))
+
+  override protected def withNewChildrenInternal(newLeft: Expression, newRight: Expression): Expression = copy(child = newLeft, scale = newRight)
 }
 
 // scalastyle:on line.size.limit
@@ -149,6 +151,8 @@ case class KylinSubtractMonths(a: Expression, b: Expression)
   }
 
   override def prettyName: String = "kylin_months_between"
+
+  override protected def withNewChildrenInternal(newLeft: Expression, newRight: Expression): Expression = copy(a = newLeft, b = newRight)
 }
 
 case class KylinDayOfWeek(a: Expression)
@@ -175,6 +179,8 @@ case class KylinDayOfWeek(a: Expression)
   override def dataType: DataType = IntegerType
 
   override def prettyName: String = "kylin_day_of_week"
+
+  override protected def withNewChildInternal(newChild: Expression): Expression = copy(a = newChild)
 }
 
 object FunctionEntity {

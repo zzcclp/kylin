@@ -36,7 +36,7 @@ object CrossDateTimeUtils {
   }
 
   def stringToDate(value: Any): Option[Int] = {
-    DateTimeUtils.stringToDate(UTF8String.fromString(value.toString), DEFAULT_TZ_ID)
+    DateTimeUtils.stringToDate(UTF8String.fromString(value.toString))
   }
 
   def millisToDays(millis: Long): Int = {

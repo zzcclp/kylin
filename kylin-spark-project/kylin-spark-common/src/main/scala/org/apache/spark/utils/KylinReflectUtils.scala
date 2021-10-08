@@ -36,7 +36,7 @@ object KylinReflectUtils {
 
     val (instance, clazz) = if (SPARK_VERSION.startsWith("2.4")) {
       createObject(className, kylinSession, None)
-    } else if (SPARK_VERSION.startsWith("3.1")) {
+    } else if (SPARK_VERSION.startsWith("3")) {
       createObject(className, kylinSession, None, Map.empty)
     } else {
       throw new UnsupportedOperationException(s"Spark version ${SPARK_VERSION} not supported")

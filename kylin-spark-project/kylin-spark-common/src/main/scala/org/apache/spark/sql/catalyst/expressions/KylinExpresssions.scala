@@ -70,6 +70,8 @@ case class KylinAddMonths(startDate: Expression, numMonths: Expression)
   }
 
   override def prettyName: String = "kylin_add_months"
+
+  override protected def withNewChildrenInternal(newLeft: Expression, newRight: Expression): Expression = copy(startDate = newLeft, numMonths = newRight)
 }
 
 // Returns the date that is num_months after start_date.
@@ -110,6 +112,8 @@ case class KylinSubtractMonths(a: Expression, b: Expression)
   }
 
   override def prettyName: String = "kylin_months_between"
+
+  override protected def withNewChildrenInternal(newLeft: Expression, newRight: Expression): Expression = copy(a = newLeft, b = newRight)
 }
 
 import org.apache.spark.sql.catalyst.analysis.TypeCheckResult
@@ -179,6 +183,8 @@ case class Sum0(child: Expression)
   }
 
   override lazy val evaluateExpression: Expression = sum
+
+  override protected def withNewChildrenInternal(newChildren: IndexedSeq[Expression]): Expression = copy(child = newChildren.head)
 }
 
 case class KylinDayOfWeek(a: Expression)
@@ -205,6 +211,8 @@ case class KylinDayOfWeek(a: Expression)
   override def dataType: DataType = IntegerType
 
   override def prettyName: String = "kylin_day_of_week"
+
+  override protected def withNewChildInternal(newChild: Expression): Expression = copy(a = newChild)
 }
 
 case class TimestampAdd(left: Expression, mid: Expression, right: Expression) extends TernaryExpression with ExpectsInputTypes {
@@ -233,7 +241,14 @@ case class TimestampAdd(left: Expression, mid: Expression, right: Expression) ex
     })
   }
 
-  override def children: Seq[Expression] = Seq(left, mid, right)
+  override def first: Expression = left
+
+  override def second: Expression = mid
+
+  override def third: Expression = right
+
+  override protected def withNewChildrenInternal(newFirst: Expression, newSecond: Expression, newThird: Expression): Expression =
+    copy(left = newFirst, mid = newSecond, right = newThird)
 }
 
 case class TimestampDiff(left: Expression, mid: Expression, right: Expression) extends TernaryExpression with ExpectsInputTypes {
@@ -261,7 +276,14 @@ case class TimestampDiff(left: Expression, mid: Expression, right: Expression) e
 
   override def dataType: DataType = LongType
 
-  override def children: Seq[Expression] = Seq(left, mid, right)
+  override def first: Expression = left
+
+  override def second: Expression = mid
+
+  override def third: Expression = right
+
+  override protected def withNewChildrenInternal(newFirst: Expression, newSecond: Expression, newThird: Expression): Expression =
+    copy(left = newFirst, mid = newSecond, right = newThird)
 }
 
 case class Truncate(_left: Expression, _right: Expression) extends BinaryExpression with ExpectsInputTypes {
@@ -291,6 +313,8 @@ case class Truncate(_left: Expression, _right: Expression) extends BinaryExpress
   }
 
   override def dataType: DataType = left.dataType
+
+  override protected def withNewChildrenInternal(newLeft: Expression, newRight: Expression): Expression = copy(_left = newLeft, _right=newRight)
 }
 
 case class DictEncode(left: Expression, mid: Expression, right: Expression) extends TernaryExpression with ExpectsInputTypes {
@@ -343,9 +367,18 @@ case class DictEncode(left: Expression, mid: Expression, right: Expression) exte
 
   override def dataType: DataType = LongType
 
-  override def children: Seq[Expression] = Seq(left, mid, right)
+//  def children: Seq[Expression] = Seq(left, mid, right)
 
   override def prettyName: String = "DICTENCODE"
+
+  override def first: Expression = left
+
+  override def second: Expression = mid
+
+  override def third: Expression = right
+
+  override protected def withNewChildrenInternal(newFirst: Expression, newSecond: Expression, newThird: Expression): Expression =
+    copy(left = newFirst, mid = newSecond, right = newThird)
 }
 
 
@@ -366,7 +399,15 @@ case class SplitPart(left: Expression, mid: Expression, right: Expression) exten
     })
   }
 
-  override def children: Seq[Expression] = Seq(left, mid, right)
+//  override def children: Seq[Expression] = Seq(left, mid, right)
+  override def first: Expression = left
+
+  override def second: Expression = mid
+
+  override def third: Expression = right
+
+  override protected def withNewChildrenInternal(newFirst: Expression, newSecond: Expression, newThird: Expression): Expression =
+    copy(left = newFirst, mid = newSecond, right = newThird)
 }
 
 case class PreciseCountDistinctDecode(_child: Expression)
@@ -425,6 +466,8 @@ case class PreciseCountDistinctDecode(_child: Expression)
   override def dataType: DataType = LongType
 
   override def prettyName: String = "precise_count_distinct_decode"
+
+  override protected def withNewChildInternal(newChild: Expression): Expression = copy(_child = newChild)
 }
 
 case class ApproxCountDistinctDecode(_left: Expression, _right: Expression)
@@ -485,6 +528,8 @@ case class ApproxCountDistinctDecode(_left: Expression, _right: Expression)
   override def dataType: DataType = LongType
 
   override def prettyName: String = "approx_count_distinct_decode"
+
+  override protected def withNewChildrenInternal(newLeft: Expression, newRight: Expression): Expression = copy(_left = newLeft, _right = newRight )
 }
 
 case class ScatterSkewData(left: Expression, right: Expression) extends BinaryExpression with ExpectsInputTypes {
@@ -544,6 +589,8 @@ case class ScatterSkewData(left: Expression, right: Expression) extends BinaryEx
   override def dataType: DataType = StringType
 
   override def inputTypes: Seq[AbstractDataType] = Seq(AnyDataType, AnyDataType)
+
+  override protected def withNewChildrenInternal(newLeft: Expression, newRight: Expression): Expression = copy(left = newLeft, right = newRight )
 }
 
 case class PercentileDecode(bytes: Expression, quantile: Expression, precision: Expression) extends TernaryExpression with ExpectsInputTypes {
@@ -570,5 +617,15 @@ case class PercentileDecode(bytes: Expression, quantile: Expression, precision: 
 
   override def nullable: Boolean = false
 
-  override def children: Seq[Expression] = Seq(bytes, quantile, precision)
+  //  override def children: Seq[Expression] = Seq(bytes, quantile, precision)
+
+  override def first: Expression = bytes
+
+  override def second: Expression = quantile
+
+  override def third: Expression = precision
+
+  override protected def withNewChildrenInternal(newFirst: Expression, newSecond: Expression, newThird: Expression): Expression = {
+    copy(bytes = newFirst, quantile = newSecond, precision = newThird)
+  }
 }

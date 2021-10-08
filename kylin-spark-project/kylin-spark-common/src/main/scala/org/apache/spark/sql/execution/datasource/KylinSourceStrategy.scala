@@ -133,7 +133,7 @@ object KylinSourceStrategy extends Strategy with Logging {
           dataFilters,
           table.map(_.identifier)
         )
-      } else if (SPARK_VERSION.startsWith("3.1")) {
+      } else if (SPARK_VERSION.startsWith("3")) {
         KylinReflectUtils.createObject(
           className,
           fsRelation,

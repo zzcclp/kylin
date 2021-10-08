@@ -165,4 +165,6 @@ case class IntersectCount(child1: Expression, child2: Expression, child3: Expres
   override def dataType: DataType = returnDataType
 
   override def children: Seq[Expression] = child1 :: child2 :: child3 :: Nil
+
+  override protected def withNewChildrenInternal(newChildren: IndexedSeq[Expression]): Expression = legacyWithNewChildren(newChildren)
 }
